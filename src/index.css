@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-navy-950: #111C2D;
+  --color-navy-900: #162438;
+  --color-navy-800: #1D3557;
+  --color-navy-700: #29466E;
+
+  --color-paper: #F1FAEE;
+  --color-sand: #E6F2F1;
+  --color-dune: #D5E8E7;
+  --color-sage: #A8DADC;
+
+  --color-teal-600: #2A9D8F;
+  --color-teal-400: #4DC4B5;
+  --color-teal-300: #6CC0B3;
+  --color-danger: #BA3B3B;
+}
+
+:root {
+  color-scheme: light dark;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #111C2D;
+}
+::-webkit-scrollbar-thumb {
+  background: #2C415E;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2A9D8F;
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 14s ease-out forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print,
+  section:not(#planejador) {
+    display: none !important;
+  }
+  #planejador {
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 !important;
+  }
+  #printableItinerary {
+    border: 1px solid #dddddd !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
